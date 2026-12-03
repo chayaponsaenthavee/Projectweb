@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SoleHub – รองเท้าแบรนด์ดัง ส่งฟรี เปลี่ยนไซส์ฟรี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Noto+Sans+Thai:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #2a0f14;
+      /* สีตัวอักษรหลัก */
+      --page: #f6f7fb;
+      /* สีพื้นหลังหน้า */
+      --card: #ffffff;
+      /* สีพื้นการ์ด */
+      --primary: #e11d2e;
+      /* สีปุ่มหลัก */
+      --sale: #ff8a00;
+      /* สีป้ายลดราคา */
+      --line: #2a0f141f;
+      /* สีเส้นขอบจางๆ */
+      --radius: 18px;
+
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 600px at 8% -5%, #ffc9cf 0%, transparent 60%),
+        radial-gradient(800px 600px at 100% 10%, #ffe2c9 0%, transparent 60%),
+        radial-gradient(900px 700px at 50% 100%, #ffd0e0 0%, transparent 60%),
+        #fff4f4;
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Mitr", "Noto Sans Thai", sans-serif;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- ปุ่ม ---------- */
+    .btn {
+      display: inline-block;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      padding: 13px 28px;
+      border-radius: 99px;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px #e11d2e44;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      margin-left: 8px;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* ---------- เมนูด้านบน ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff99;
+      backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid #ffffffb3;
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 66px;
+    }
+
+    .logo {
+      font-family: "Mitr", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: auto;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .menu a {
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 22px;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+    }
+
+    .cart-btn {
+      border: 2px solid var(--ink);
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .cart-btn b {
+      background: var(--sale);
+      color: #fff;
+      border-radius: 99px;
+      padding: 0 9px;
+      margin-left: 4px;
+    }
+
+    .cart-btn.bump {
+      animation: bump .35s;
+    }
+
+    @keyframes bump {
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .55;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      background: #ff4d5e;
+      top: -120px;
+      right: 8%;
+    }
+
+    .hero::after {
+      width: 340px;
+      height: 340px;
+      background: #ffa94d;
+      bottom: -140px;
+      left: 4%;
+      animation-delay: -6s;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes drift {
+      to {
+        transform: translate(40px, 30px) scale(1.15);
+      }
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+      align-items: center;
+      min-height: 440px;
+      padding-top: 30px;
+      padding-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #fff;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: .9rem;
+      margin: 0 0 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    }
+
+    .hero__sub {
+      font-size: 1.08rem;
+      max-width: 30em;
+      margin: 14px 0 22px;
+    }
+
+    .hero__art svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 20px 20px #0003);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-12px) rotate(-2deg);
+      }
+    }
+
+    /* ---------- แถบข้อดี ---------- */
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: -26px;
+      position: relative;
+    }
+
+    .perks div {
+      background: #ffffffb3;
+      backdrop-filter: blur(12px);
+      border: 1px solid #ffffffcc;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: .95rem;
+      box-shadow: 0 6px 18px #2a0f1412;
+    }
+
+    /* ---------- หัวข้อส่วนต่างๆ ---------- */
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      margin: 56px 0 20px;
+    }
+
+    /* ---------- แถบเลือก/ค้นหา/เรียง ---------- */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-right: auto;
+    }
+
+    .chip {
+      border: 2px solid var(--ink);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      font: inherit;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: inherit;
+    }
+
+    .result-count {
+      margin: 12px 0 0;
+      opacity: .7;
+    }
+
+    /* ---------- การ์ดสินค้า ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: #ffffffb8;
+      backdrop-filter: blur(12px);
+      border: 1px solid #ffffffd9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px #2a0f141f;
+    }
+
+    .card__img {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+
+    .card__img svg,
+    .card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .3s;
+    }
+
+    .card:hover .card__img svg,
+    .card:hover .card__img img {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--sale);
+      color: #fff;
+      font-weight: 700;
+      font-size: .8rem;
+      padding: 2px 10px;
+      border-radius: 99px;
+    }
+
+    .card__body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .card__brand {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .6;
+    }
+
+    .card__name {
+      font-family: "Mitr", sans-serif;
+      font-weight: 500;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .card__price {
+      font-family: "Mitr", sans-serif;
+      font-size: 1.3rem;
+      margin-top: 4px;
+    }
+
+    .card__price s {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: .85rem;
+      opacity: .5;
+      margin-left: 6px;
+    }
+
+    .card__actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .card__actions select {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: inherit;
+    }
+
+    .card__actions button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+
+    .card__actions button:hover {
+      background: var(--primary);
+    }
+
+    .shake {
+      animation: shake .4s;
+    }
+
+    @keyframes shake {
+      25% {
+        transform: translateX(-6px);
+      }
+
+      75% {
+        transform: translateX(6px);
+      }
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 0;
+      opacity: .7;
+    }
+
+    /* ---------- ข้อดีของร้าน ---------- */
+    .why {
+      background: linear-gradient(135deg, #2a0f14, #7a1020 60%, #c4162a);
+      color: #fff;
+      margin-top: 70px;
+      padding-bottom: 60px;
+    }
+
+    .why .section-title {
+      margin-top: 0;
+      padding-top: 56px;
+    }
+
+    .why__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .why__grid div {
+      background: #ffffff14;
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .why__grid span {
+      font-size: 2rem;
+    }
+
+    .why__grid h3 {
+      margin: 6px 0;
+      font-size: 1.15rem;
+    }
+
+    .why__grid p {
+      margin: 0;
+      opacity: .8;
+    }
+
+    /* ---------- รีวิว ---------- */
+    .review {
+      background: #ffffffb8;
+      backdrop-filter: blur(12px);
+      border: 1px solid #ffffffd9;
+      border-radius: var(--radius);
+      padding: 28px;
+      min-height: 180px;
+    }
+
+    .review p {
+      font-size: 1.2rem;
+      margin: 0 0 12px;
+      max-width: 34em;
+    }
+
+    .review__nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .review__nav button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .footer {
+      margin-top: 70px;
+      padding: 34px 0;
+      border-top: 1px solid #ffffffb3;
+      background: #ffffff66;
+      text-align: center;
+    }
+
+    /* ---------- ตะกร้า (Drawer) ---------- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #0006;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+      z-index: 40;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100%);
+      background: var(--card);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.3, .9, .4, 1);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .drawer.open {
+      transform: none;
+    }
+
+    .drawer__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer__head h2 {
+      font-size: 1.3rem;
+    }
+
+    .drawer__head button {
+      border: 0;
+      background: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .drawer__items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 20px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 50px 0;
+      opacity: .65;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .item__img {
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .item__img svg,
+    .item__img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .item__name {
+      font-weight: 700;
+      font-size: .95rem;
+      line-height: 1.3;
+    }
+
+    .item__meta {
+      font-size: .85rem;
+      opacity: .7;
+    }
+
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .item__right {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .item__remove {
+      display: block;
+      margin-top: 6px;
+      border: 0;
+      background: none;
+      color: var(--sale);
+      cursor: pointer;
+      font: inherit;
+      font-size: .85rem;
+    }
+
+    .drawer__foot {
+      padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--line);
+      background: var(--page);
+    }
+
+    .coupon {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .coupon input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .coupon button {
+      border: 2px solid var(--ink);
+      background: none;
+      font: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0 14px;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .sum {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      font-size: .95rem;
+    }
+
+    .sum--total {
+      font-family: "Mitr", sans-serif;
+      font-size: 1.3rem;
+      margin: 8px 0 12px;
+    }
+
+    /* ---------- ข้อความแจ้งเตือน ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 160%);
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-weight: 700;
+      transition: transform .4s cubic-bezier(.3, 1.4, .5, 1);
+      z-index: 60;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- มือถือ / แท็บเล็ต ---------- */
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__art {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .perks {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .why__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .toolbar input,
+      .toolbar select {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .card__actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== เมนูด้านบน ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="logo" href="#top">Sole<span>Hub</span></a>
+      <nav class="menu">
+        <a href="#shop">สินค้า</a>
+        <a href="#why">ทำไมเลือกเรา</a>
+        <a href="#reviews">รีวิว</a>
+      </nav>
+      <button class="cart-btn" id="openCart" aria-label="เปิดตะกร้า">
+        🛒 ตะกร้า <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== ส่วนบนสุด (Hero) ========== -->
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">🔥 โปรพิเศษ ซื้อ 2 คู่ขึ้นไป ลดสูงสุด 15%</p>
+        <h1>เลือกรองเท้าที่ใช่<br>ง่ายกว่าที่คิด</h1>
+        <p class="hero__sub">รวมรองเท้าแบรนด์ดังไว้ที่เดียว เลือกไซส์ได้ในไม่กี่คลิก ส่งฟรี เปลี่ยนไซส์ได้ภายใน 30 วัน
+        </p>
+        <a class="btn" href="#shop">เลือกซื้อเลย</a>
+        <a class="btn btn--ghost" href="#why">ดูข้อดีของเรา</a>
+      </div>
+      <div class="hero__art" id="heroArt"></div>
+    </div>
+  </section>
+
+  <!-- ========== แถบข้อดีสั้นๆ ========== -->
+  <div class="container perks">
+    <div>🚚 <b>ส่งฟรี</b> ทั่วประเทศ</div>
+    <div>🔁 <b>เปลี่ยนไซส์ฟรี</b> 30 วัน</div>
+    <div>✅ <b>ของแท้</b> ทุกคู่</div>
+    <div>💵 <b>จ่ายปลายทาง</b> ได้</div>
+  </div>
+
+  <!-- ========== รายการสินค้า ========== -->
+  <main class="container" id="shop">
+    <h2 class="section-title">เลือกรองเท้าของคุณ</h2>
+
+    <div class="toolbar">
+      <div class="chips" id="brandChips"></div>
+      <input type="search" id="search" placeholder="ค้นหารองเท้า..." aria-label="ค้นหารองเท้า">
+      <select id="sort" aria-label="เรียงสินค้า">
+        <option value="default">เรียง: แนะนำ</option>
+        <option value="low">ราคาต่ำ → สูง</option>
+        <option value="high">ราคาสูง → ต่ำ</option>
+        <option value="sale">ลดมากที่สุด</option>
+      </select>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- ========== ข้อดีของร้าน ========== -->
+  <section class="why" id="why">
+    <div class="container">
+      <h2 class="section-title">ซื้อรองเท้าออนไลน์ ไม่ต้องกลัวพลาด</h2>
+      <div class="why__grid">
+        <div><span>📏</span>
+          <h3>ไซส์ตรงเป๊ะ</h3>
+          <p>มีตารางเทียบไซส์ทุกแบรนด์ ลดโอกาสสั่งผิด</p>
+        </div>
+        <div><span>🚚</span>
+          <h3>ส่งไวทั่วไทย</h3>
+          <p>ไม่มีขั้นต่ำ ถึงมือเร็วสุดใน 24 ชั่วโมง</p>
+        </div>
+        <div><span>💬</span>
+          <h3>แชตตอบไว</h3>
+          <p>ทีมงานช่วยเลือกรุ่นและไซส์ทุกวัน 9:00–21:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== รีวิว ========== -->
+  <section class="container" id="reviews">
+    <h2 class="section-title">เสียงจากคนที่ใส่จริง</h2>
+    <div class="review">
+      <p id="reviewText"></p>
+      <b id="reviewName"></b>
+      <div class="review__nav">
+        <button id="prevReview" aria-label="รีวิวก่อนหน้า">‹</button>
+        <button id="nextReview" aria-label="รีวิวถัดไป">›</button>
+        <span id="reviewCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <b>SoleHub</b> · LINE: @solehub · โทร 02-000-0000<br>
+      <small>© 2026 SoleHub · โปรเจกต์ตัวอย่าง ราคาและรีวิวเป็นข้อมูลสมมติ</small>
+    </div>
+  </footer>
+
+  <!-- ========== ตะกร้าสินค้า (แถบเลื่อนด้านขวา) ========== -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="ตะกร้าสินค้า">
+    <div class="drawer__head">
+      <h2>ตะกร้าของคุณ</h2>
+      <button id="closeCart" aria-label="ปิดตะกร้า">✕</button>
+    </div>
+    <div class="drawer__items" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="coupon">
+        <input type="text" id="couponInput" placeholder="โค้ดส่วนลด (ลอง SOLE20)">
+        <button id="applyCoupon">ใช้โค้ด</button>
+      </div>
+      <div class="sum"><span>ราคาสินค้า</span><span id="sumSubtotal">฿0</span></div>
+      <div class="sum"><span>ส่วนลดซื้อหลายคู่</span><span id="sumTier">-฿0</span></div>
+      <div class="sum"><span>ส่วนลดจากโค้ด</span><span id="sumCoupon">-฿0</span></div>
+      <div class="sum sum--total"><span>รวมทั้งหมด</span><span id="sumTotal">฿0</span></div>
+      <button class="btn btn--full" id="checkout">ชำระเงิน</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    /* ==========================================================
+       SoleHub – JavaScript ทั้งหมด (แบ่งเป็นส่วนๆ ตามหมายเลข)
+       ========================================================== */
+
+    /* ---------- 1) ข้อมูลสินค้า ----------
+       อยากใช้รูปรองเท้าจริง: ใส่พาธรูปในช่อง image
+       เช่น image: "images/nike-run.jpg" (ถ้าเว้นว่าง จะใช้ภาพวาดแทน)
+       ชื่อรุ่นและราคาเป็นข้อมูลสมมติ แก้ได้ตามต้องการ */
+    const PRODUCTS = [
+      {
+        id: 1, bg: "#cfeee9", brand: "Nike", name: "รองเท้าวิ่งน้ำหนักเบา", price: 3290, oldPrice: 4190, shape: "low",
+        colors: { main: "#ff7a2f", accent: "#14213d", toe: "#ffd2ae", sole: "#ffffff" }, image: ""
+      },
+      {
+        id: 2, bg: "#c9d3ea", brand: "Nike", name: "สนีกเกอร์หนังขาวคลาสสิก", price: 3990, oldPrice: 4590, shape: "low",
+        colors: { main: "#f4f4f4", accent: "#14213d", toe: "#ffffff", sole: "#e9e2d6" }, image: ""
+      },
+      {
+        id: 3, bg: "#c7d2f0", brand: "Adidas", name: "สนีกเกอร์สามขีดสไตล์สปอร์ต", price: 2790, oldPrice: 3490, shape: "low",
+        colors: { main: "#ffffff", accent: "#1f55d6", toe: "#e8eefc", sole: "#14213d" }, image: ""
+      },
+      {
+        id: 4, bg: "#ffe2c9", brand: "Adidas", name: "รองเท้าวิ่งซ้อมประจำวัน", price: 3190, oldPrice: 3790, shape: "low",
+        colors: { main: "#2b50ff", accent: "#ffffff", toe: "#cfe0ff", sole: "#f1f1f1" }, image: ""
+      },
+      {
+        id: 5, bg: "#ffe9b8", brand: "New Balance", name: "รองเท้าเดินสบายทั้งวัน", price: 3590, oldPrice: 4390, shape: "low",
+        colors: { main: "#9aa4b2", accent: "#2e8b3f", toe: "#d4f3d0", sole: "#ffffff" }, image: ""
+      },
+      {
+        id: 6, bg: "#ffd3d6", brand: "New Balance", name: "รองเท้าวิ่งระยะไกล", price: 4290, oldPrice: 4990, shape: "low",
+        colors: { main: "#2e8b3f", accent: "#ffcf33", toe: "#d4f3d0", sole: "#14213d" }, image: ""
+      },
+      {
+        id: 7, bg: "#d9e2f2", brand: "Converse", name: "ผ้าใบหุ้มข้อคลาสสิก", price: 1890, oldPrice: 2390, shape: "high",
+        colors: { main: "#d1245c", accent: "#ffffff", toe: "#ffffff", sole: "#ffffff" }, image: ""
+      },
+      {
+        id: 8, bg: "#ffd6c9", brand: "Converse", name: "ผ้าใบทรงเตี้ยสีพื้น", price: 1690, oldPrice: 2090, shape: "low",
+        colors: { main: "#14213d", accent: "#ffffff", toe: "#ffffff", sole: "#ffffff" }, image: ""
+      }
+    ];
+
+    const REVIEWS = [
+      { text: "ไซส์พอดี ใส่วิ่งครั้งแรกก็ไม่กัดเท้าเลย", name: "นุ่น · ซื้อ Nike" },
+      { text: "ได้ครบทุกแบรนด์ในที่เดียว เทียบราคาง่ายมาก", name: "ต้น · ซื้อ Adidas" },
+      { text: "สั่งผิดไซส์ แต่เปลี่ยนให้ฟรีและเร็วมาก", name: "พี่ก้อง · ซื้อ New Balance" },
+      { text: "ซื้อ 3 คู่ ได้ส่วนลดคุ้มจริง เอาไปแจกเพื่อนด้วย", name: "มะปราง · ซื้อ Converse" }
+    ];
+
+    const SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
+    const COUPON_CODE = "SOLE20";   // โค้ดส่วนลด 20%
+    const COUPON_RATE = 0.2;
+
+    /* ---------- 2) ตัวแปรสถานะ (ข้อมูลที่เปลี่ยนตามการใช้งาน) ---------- */
+    const state = {
+      brand: "ทั้งหมด",   // แบรนด์ที่เลือกกรอง
+      query: "",          // คำค้นหา
+      sort: "default",    // วิธีเรียง
+      cart: [],           // [{ id, size, qty }]
+      couponApplied: false,
+      reviewIndex: 0
+    };
+
+    /* ---------- 3) ฟังก์ชันช่วยเล็กๆ ---------- */
+    const $ = (id) => document.getElementById(id);
+    const formatBaht = (n) => "฿" + Math.round(n).toLocaleString("th-TH");
+    const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+    const discountPercent = (p) => Math.round((1 - p.price / p.oldPrice) * 100);
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    /* ---------- 4) วาดรูปรองเท้า (SVG) หรือใช้รูปจริงถ้ามี ---------- */
+    // เช็กว่าสีสว่างหรือเข้ม (ใช้เลือกสีเชือกรองเท้า)
+    function isLight(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      const brightness = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+      return brightness > 150;
+    }
+
+    function shoeSVG(p) {
+      const c = p.colors;
+      const high = p.shape === "high";
+      const lace = isLight(c.main) ? "#2a0f14" : "#ffffff";   // สีเชือกให้ตัดกับตัวรองเท้า
+      const ink = "#2a0f14";                                   // สีเส้นขอบ (ใช้สีเดียวทั้งรูป)
+      const id = "shoe" + p.id;                                // id ของ clipPath (ต้องไม่ซ้ำกัน)
+
+      // เส้นรอบตัวรองเท้า: ทรงหุ้มข้อ (high) หรือทรงเตี้ย (low)
+      const upper = high
+        ? "M44 178 C40 100 56 44 96 32 L150 28 L178 62 L226 112 C284 114 344 132 376 164 Q384 172 380 178 Z"
+        : "M40 178 C40 130 62 104 98 98 L140 84 Q158 70 182 80 L226 112 C284 114 344 132 376 164 Q384 172 380 178 Z";
+      const tongue = high
+        ? "M148 30 Q172 6 202 38 L190 66 L170 56 Z"
+        : "M144 86 Q160 46 198 68 L188 92 Z";
+      const collar = high
+        ? "M96 32 L150 28 L178 62 Q150 72 108 64 Z"
+        : "M98 98 L140 84 Q158 70 182 80 L170 94 Q146 98 118 106 Z";
+      // จุดเริ่มของเชือกแต่ละเส้น (เรียงตามแนวขอบเชือก)
+      const lacePoints = high
+        ? [[160, 42], [176, 60], [192, 78], [208, 95], [224, 110]]
+        : [[184, 84], [198, 95], [212, 105], [226, 114]];
+      const laces = lacePoints.map(([x, y]) => `M${x - 4} ${y + 12} L${x + 20} ${y + 2}`).join(" ");
+
+      return `
+  <svg viewBox="0 0 410 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${p.brand} ${p.name}">
+    <defs>
+      <clipPath id="${id}-upper"><path d="${upper}"/></clipPath>
+      <clipPath id="${id}-sole"><path d="M34 174 H386 Q392 210 352 212 H68 Q30 210 34 174 Z"/></clipPath>
+    </defs>
+
+    <!-- เงาใต้รองเท้า -->
+    <ellipse cx="206" cy="220" rx="170" ry="9" fill="#2a0f1426"/>
+
+    <!-- ลิ้นรองเท้า (อยู่หลังตัวรองเท้า) -->
+    <path d="${tongue}" fill="${c.accent}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- ตัวรองเท้า + รายละเอียดข้างใน (ถูกตัดไม่ให้เกินขอบ) -->
+    <path d="${upper}" fill="${c.main}"/>
+    <g clip-path="url(#${id}-upper)">
+      <path d="M296 108 Q316 140 306 190 H400 V100 Z" fill="${c.toe}"/>
+      <path d="M20 90 H80 Q98 130 90 190 H20 Z" fill="${c.accent}"/>
+      <path d="${collar}" fill="${ink}" opacity=".22"/>
+      <path d="M104 160 Q160 158 214 126" stroke="${c.accent}" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="${laces}" stroke="${lace}" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <path d="${upper}" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- พื้นรองเท้า -->
+    <path d="M34 174 H386 Q392 210 352 212 H68 Q30 210 34 174 Z" fill="${c.sole}"/>
+    <path d="M20 194 H400" stroke="${ink}" stroke-opacity=".3" stroke-width="3" clip-path="url(#${id}-sole)"/>
+    <path d="M34 174 H386 Q392 210 352 212 H68 Q30 210 34 174 Z" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  </svg>`;
+    }
+
+    // ถ้ามีรูปจริงให้ใช้ <img> ถ้าไม่มี (หรือโหลดไม่ได้) ใช้ภาพวาดแทน
+    function productImage(p) {
+      if (p.image) {
+        return `<img src="${p.image}" alt="${p.brand} ${p.name}" loading="lazy"
+              onerror="this.outerHTML = shoeSVG(findProduct(${p.id}))">`;
+      }
+      return shoeSVG(p);
+    }
+
+    /* ---------- 5) แสดงรายการสินค้า ---------- */
+    function getVisibleProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const matchBrand = state.brand === "ทั้งหมด" || p.brand === state.brand;
+        const text = (p.brand + " " + p.name).toLowerCase();
+        return matchBrand && text.includes(state.query.toLowerCase());
+      });
+      if (state.sort === "low") list.sort((a, b) => a.price - b.price);
+      if (state.sort === "high") list.sort((a, b) => b.price - a.price);
+      if (state.sort === "sale") list.sort((a, b) => discountPercent(b) - discountPercent(a));
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getVisibleProducts();
+      $("resultCount").textContent = `พบ ${list.length} รายการ`;
+
+      if (list.length === 0) {
+        $("productGrid").innerHTML = `<div class="empty">ไม่พบรองเท้าที่ค้นหา ลองเปลี่ยนคำค้นหรือแบรนด์ดูนะ</div>`;
+        return;
+      }
+
+      $("productGrid").innerHTML = list.map((p) => `
+    <article class="card" data-id="${p.id}">
+      <div class="card__img" style="background: ${p.bg}">
+        <span class="badge">-${discountPercent(p)}%</span>
+        ${productImage(p)}
+      </div>
+      <div class="card__body">
+        <span class="card__brand">${p.brand}</span>
+        <span class="card__name">${p.name}</span>
+        <div class="card__price">${formatBaht(p.price)}<s>${formatBaht(p.oldPrice)}</s></div>
+        <div class="card__actions">
+          <select aria-label="เลือกไซส์">
+            <option value="">ไซส์</option>
+            ${SIZES.map((s) => `<option value="${s}">${s}</option>`).join("")}
+          </select>
+          <button data-action="add">เพิ่ม</button>
+        </div>
+      </div>
+    </article>`).join("");
+    }
+
+    function renderBrandChips() {
+      const brands = ["ทั้งหมด", ...new Set(PRODUCTS.map((p) => p.brand))];
+      $("brandChips").innerHTML = brands.map((b) =>
+        `<button class="chip" data-brand="${b}" aria-pressed="${b === state.brand}">${b}</button>`
+      ).join("");
+    }
+
+    /* ---------- 6) ตะกร้าสินค้า ---------- */
+    function addToCart(id, size) {
+      const existing = state.cart.find((i) => i.id === id && i.size === size);
+      if (existing) existing.qty++;
+      else state.cart.push({ id, size, qty: 1 });
+      renderCart();
+      const btn = $("openCart");
+      btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+    }
+
+    // ส่วนลดซื้อหลายคู่: 2 คู่ลด 5%, 3-4 คู่ลด 10%, 5 คู่ขึ้นไปลด 15%
+    function tierRate(totalQty) {
+      if (totalQty >= 5) return 0.15;
+      if (totalQty >= 3) return 0.10;
+      if (totalQty >= 2) return 0.05;
+      return 0;
+    }
+
+    function calculateTotals() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = state.cart.reduce((sum, i) => sum + findProduct(i.id).price * i.qty, 0);
+      const tierDiscount = subtotal * tierRate(totalQty);
+      const afterTier = subtotal - tierDiscount;
+      const couponDiscount = state.couponApplied ? afterTier * COUPON_RATE : 0;
+      return { totalQty, subtotal, tierDiscount, couponDiscount, total: afterTier - couponDiscount };
+    }
+
+    function renderCart() {
+      const t = calculateTotals();
+      $("cartCount").textContent = t.totalQty;
+
+      if (state.cart.length === 0) {
+        $("cartItems").innerHTML = `<div class="empty-cart">🛒<br>ตะกร้ายังว่างอยู่<br>เลือกรองเท้าที่ชอบได้เลย</div>`;
+      } else {
+        $("cartItems").innerHTML = state.cart.map((item, index) => {
+          const p = findProduct(item.id);
+          return `
+      <div class="item">
+        <div class="item__img" style="background: ${p.bg}">${productImage(p)}</div>
+        <div>
+          <div class="item__name">${p.brand} ${p.name}</div>
+          <div class="item__meta">ไซส์ ${item.size} · ${formatBaht(p.price)}</div>
+          <div class="qty">
+            <button data-cart="minus" data-index="${index}" aria-label="ลดจำนวน">−</button>
+            <span>${item.qty}</span>
+            <button data-cart="plus" data-index="${index}" aria-label="เพิ่มจำนวน">+</button>
+          </div>
+        </div>
+        <div class="item__right">${formatBaht(p.price * item.qty)}
+          <button class="item__remove" data-cart="remove" data-index="${index}">ลบ</button>
+        </div>
+      </div>`;
+        }).join("");
+      }
+
+      $("sumSubtotal").textContent = formatBaht(t.subtotal);
+      $("sumTier").textContent = "-" + formatBaht(t.tierDiscount);
+      $("sumCoupon").textContent = "-" + formatBaht(t.couponDiscount);
+      $("sumTotal").textContent = formatBaht(t.total);
+    }
+
+    function openCart(open) {
+      $("drawer").classList.toggle("open", open);
+      $("overlay").classList.toggle("show", open);
+    }
+
+    /* ---------- 7) รีวิวลูกค้า ---------- */
+    function renderReview() {
+      const r = REVIEWS[state.reviewIndex];
+      $("reviewText").textContent = "“" + r.text + "”";
+      $("reviewName").textContent = r.name;
+      $("reviewCount").textContent = `${state.reviewIndex + 1} / ${REVIEWS.length}`;
+    }
+
+    /* ---------- 8) ผูกเหตุการณ์ (ปุ่มต่างๆ) ---------- */
+    // กรองตามแบรนด์
+    $("brandChips").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-brand]");
+      if (!chip) return;
+      state.brand = chip.dataset.brand;
+      renderBrandChips();
+      renderProducts();
+    });
+
+    // ค้นหาและเรียงสินค้า
+    $("search").addEventListener("input", (e) => { state.query = e.target.value.trim(); renderProducts(); });
+    $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderProducts(); });
+
+    // กดปุ่ม "เพิ่ม" ในการ์ดสินค้า
+    $("productGrid").addEventListener("click", (e) => {
+      if (e.target.dataset.action !== "add") return;
+      const card = e.target.closest(".card");
+      const select = card.querySelector("select");
+      const product = findProduct(Number(card.dataset.id));
+
+      if (!select.value) {                       // ยังไม่เลือกไซส์
+        select.classList.remove("shake"); void select.offsetWidth; select.classList.add("shake");
+        select.focus();
+        showToast("เลือกไซส์ก่อนนะ");
+        return;
+      }
+      addToCart(product.id, Number(select.value));
+      showToast(`เพิ่ม ${product.brand} ไซส์ ${select.value} ลงตะกร้าแล้ว`);
+    });
+
+    // ปุ่มในตะกร้า (+ / − / ลบ)
+    $("cartItems").addEventListener("click", (e) => {
+      const action = e.target.dataset.cart;
+      if (!action) return;
+      const item = state.cart[Number(e.target.dataset.index)];
+      if (action === "plus") item.qty++;
+      if (action === "minus") item.qty--;
+      if (action === "remove" || item.qty <= 0) state.cart.splice(Number(e.target.dataset.index), 1);
+      renderCart();
+    });
+
+    // เปิด-ปิดตะกร้า
+    $("openCart").addEventListener("click", () => openCart(true));
+    $("closeCart").addEventListener("click", () => openCart(false));
+    $("overlay").addEventListener("click", () => openCart(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") openCart(false); });
+
+    // โค้ดส่วนลด
+    $("applyCoupon").addEventListener("click", () => {
+      const code = $("couponInput").value.trim().toUpperCase();
+      if (code === COUPON_CODE) { state.couponApplied = true; showToast("ใช้โค้ด SOLE20 สำเร็จ ลดเพิ่ม 20%"); }
+      else { state.couponApplied = false; showToast("โค้ดไม่ถูกต้อง"); }
+      renderCart();
+    });
+
+    // ชำระเงิน
+    $("checkout").addEventListener("click", () => {
+      if (state.cart.length === 0) { showToast("ตะกร้ายังว่างอยู่"); return; }
+      showToast("ขอบคุณที่สั่งซื้อ");
+    });
+
+    // รีวิว ก่อนหน้า / ถัดไป
+    $("prevReview").addEventListener("click", () => {
+      state.reviewIndex = (state.reviewIndex + REVIEWS.length - 1) % REVIEWS.length;
+      renderReview();
+    });
+    $("nextReview").addEventListener("click", () => {
+      state.reviewIndex = (state.reviewIndex + 1) % REVIEWS.length;
+      renderReview();
+    });
+
+    
+    $("heroArt").innerHTML = shoeSVG(PRODUCTS[6]);
+    renderBrandChips();
+    renderProducts();
+    renderCart();
+    renderReview();
+  </script>
+</body>
+
+</html>
